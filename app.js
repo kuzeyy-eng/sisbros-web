@@ -28,5 +28,6 @@ $$('[data-label-tr]').forEach(el=>el.setAttribute('aria-label',el.getAttribute('
 $$('[data-title-tr]').forEach(el=>el.title=el.getAttribute('data-title-'+lang));
 btn.textContent=lang==='tr'?'EN':'TR';btn.lang=lang==='tr'?'en':'tr';btn.setAttribute('aria-label',lang==='tr'?'Switch to English':'Türkçeye geç');
 document.title=lang==='tr'?'Sis&Bros Cihangir | Cihangir Kafe, Kahve ve Kahvaltı':'Sis&Bros Cihangir | Coffee & Breakfast in Istanbul';status()});
+const hv=$('#hero-video');if(hv&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
 const y=$('#year');if(y)y.textContent=new Date().getFullYear();
 })();
