@@ -1,1 +1,32 @@
-(()=>{'use strict';let language='tr';const select=document.querySelector('#category');const categories=[...document.querySelectorAll('.menu-category')];function filter(){categories.forEach((section,i)=>{section.hidden=select.value!=='all'&&select.value!==String(i)});document.querySelector('#menu-status').textContent=select.options[select.selectedIndex].textContent;}select.addEventListener('change',filter);select.value='0';filter();const button=document.querySelector('#language');button.addEventListener('click',()=>{language=language==='tr'?'en':'tr';document.documentElement.lang=language;document.querySelectorAll('[data-tr]').forEach(el=>{el.textContent=el.dataset[language]});document.querySelectorAll('[data-alt-tr]').forEach(el=>el.alt=el.getAttribute('data-alt-'+language));document.querySelectorAll('[data-label-tr]').forEach(el=>el.setAttribute('aria-label',el.getAttribute('data-label-'+language)));document.querySelectorAll('[data-title-tr]').forEach(el=>el.title=el.getAttribute('data-title-'+language));button.textContent=language==='tr'?'EN':'TR';button.lang=language==='tr'?'en':'tr';button.setAttribute('aria-label',language==='tr'?'Switch to English':'Türkçeye geç');document.title=language==='tr'?'Sis&Bros Cihangir | Cihangir Kafe, Kahve ve Kahvaltı':'Sis&Bros Cihangir | Coffee & Breakfast in Istanbul';document.querySelector('meta[name="description"]').content=language==='tr'?'Cihangir’de kahve, kahvaltı ve mahalle sohbeti. Sis&Bros’un fiyatlı menüsünü keşfet, fotoğraflarına bak ve yol tarifi al.':'Coffee, breakfast and neighbourhood conversations in Cihangir, Istanbul. Browse the Sis&Bros menu with prices, see photos and get directions.';filter()})})();
+(()=>{'use strict';
+let lang='tr';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// menu chips
+const chips=$$('.chip'),cats=$$('.cat');
+function show(v){chips.forEach(c=>{const on=c.dataset.cat===v;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});cats.forEach(s=>{s.hidden=v!=='all'&&s.dataset.i!==v})}
+chips.forEach(c=>c.addEventListener('click',()=>{show(c.dataset.cat);const m=$('#menu .chips');if(m.getBoundingClientRect().top<70)$('#menu .cats').scrollIntoView({block:'start'});c.scrollIntoView({inline:'nearest',block:'nearest'})}));
+// open status (Istanbul time)
+function status(){const el=$('#open-status');if(!el)return;let h,m;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());h=+p.find(x=>x.type==='hour').value;m=+p.find(x=>x.type==='minute').value}catch(e){return}
+const t=h*60+m,open=t>=510&&t<1260;el.parentElement.classList.toggle('open',open);
+el.textContent=open?(lang==='tr'?'Şu an açık · 21.00’e kadar':'Open now · until 21:00'):(lang==='tr'?'Şu an kapalı · 08.30’da açılıyor':'Closed now · opens 08:30')}
+status();setInterval(status,60000);
+// header shadow + active nav
+const hd=$('header');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>10),{passive:true});
+const links=$$('nav a');
+if('IntersectionObserver' in window){
+ const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+ $$('main>section[id]').forEach(s=>navObs.observe(s));
+ const rev=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rev.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.head,.card,.feature,.drinks li,.facts li,.gallery figure,.visit dl,.map').forEach(el=>{el.classList.add('reveal');rev.observe(el)});
+}
+// language
+const btn=$('#language');
+btn.addEventListener('click',()=>{lang=lang==='tr'?'en':'tr';document.documentElement.lang=lang;
+$$('[data-tr]').forEach(el=>{el.textContent=el.dataset[lang]});
+$$('[data-alt-tr]').forEach(el=>el.alt=el.getAttribute('data-alt-'+lang));
+$$('[data-label-tr]').forEach(el=>el.setAttribute('aria-label',el.getAttribute('data-label-'+lang)));
+$$('[data-title-tr]').forEach(el=>el.title=el.getAttribute('data-title-'+lang));
+btn.textContent=lang==='tr'?'EN':'TR';btn.lang=lang==='tr'?'en':'tr';btn.setAttribute('aria-label',lang==='tr'?'Switch to English':'Türkçeye geç');
+document.title=lang==='tr'?'Sis&Bros Cihangir | Cihangir Kafe, Kahve ve Kahvaltı':'Sis&Bros Cihangir | Coffee & Breakfast in Istanbul';status()});
+const y=$('#year');if(y)y.textContent=new Date().getFullYear();
+})();
