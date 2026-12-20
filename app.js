@@ -3,7 +3,7 @@ let lang='tr';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // menu chips
 const chips=$$('.chip'),cats=$$('.cat');
-function show(v){chips.forEach(c=>{const on=c.dataset.cat===v;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});cats.forEach(s=>{s.hidden=v!=='all'&&s.dataset.i!==v})}
+function show(v){const veg=v==='vegan';chips.forEach(c=>{const on=c.dataset.cat===v;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});$('.vnote').hidden=!veg;cats.forEach(s=>{const lis=[...s.querySelectorAll('li')];lis.forEach(li=>li.hidden=veg&&!li.dataset.v);s.hidden=veg?!lis.some(li=>li.dataset.v):(v!=='all'&&s.dataset.i!==v)})}
 chips.forEach(c=>c.addEventListener('click',()=>{show(c.dataset.cat);const m=$('#menu .chips');if(m.getBoundingClientRect().top<70)$('#menu .cats').scrollIntoView({block:'start'});c.scrollIntoView({inline:'nearest',block:'nearest'})}));
 // open status (Istanbul time)
 function status(){const el=$('#open-status');if(!el)return;let h,m;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());h=+p.find(x=>x.type==='hour').value;m=+p.find(x=>x.type==='minute').value}catch(e){return}
