@@ -149,3 +149,18 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 .btn.handle{text-transform:none;letter-spacing:.02em}
+/* reviews */
+section.reviews{padding:clamp(64px,9vw,110px) 0;background:var(--red);color:#fff}
+.reviews h2{color:#fff}.reviews .script{color:#ffd9dc}
+.rev-top{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;margin-bottom:36px}
+.rev-top .head{margin:0}
+.score{display:grid;justify-items:start;gap:4px;font:600 16px/1.2 var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.score strong{font:700 clamp(64px,9vw,96px)/.9 var(--disp)}
+.stars{font-size:22px;letter-spacing:4px;color:#ffd166}
+.quotes{display:grid;gap:16px}
+.quotes figure{background:rgba(255,255,255,.1);border-radius:var(--r);padding:28px}
+.quotes blockquote{margin:0;font:italic 600 clamp(20px,2.2vw,26px)/1.35 var(--disp)}
+.quotes figcaption{margin-top:14px;font:600 15px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:#ffd9dc}
+.reviews .btn.red{background:#fff;color:var(--red)}.reviews .btn.red:hover{background:var(--cream)}
+.reviews .btn.ghost.dark{color:#fff}.reviews .btn.ghost.dark:hover{background:#fff;color:var(--red)}
+@media(min-width:720px){.quotes{grid-template-columns:repeat(2,minmax(0,1fr))}}
