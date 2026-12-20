@@ -187,10 +187,22 @@ section.faq{padding:clamp(64px,9vw,110px) 0;background:var(--paper)}
 .qa details p{padding:0 0 20px;color:var(--muted)}
 /* pets */
 section.pets{padding:clamp(64px,9vw,110px) 0;background:var(--wine);color:var(--cream)}
-.pets h2{color:var(--cream)}.pets .script{color:#ff6b77}
-.pet-ph{aspect-ratio:4/5;max-height:620px;border-radius:220px 220px var(--r) var(--r)}
-.pets-lead{margin-top:16px;font-size:18px;color:#f1dfd8;max-width:540px}
-.pet-cards{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
-.pet-cards li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 20px;display:grid;gap:4px}
+.pets h2{color:var(--cream)}.pets .script{color:#ff6b77;font-size:clamp(28px,4vw,40px)}
+.pets-lead{margin-top:16px;font-size:18px;color:#f1dfd8;max-width:520px}
+.cats-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+.cats-duo figure{position:relative;aspect-ratio:3/4}
+.cats-duo figure:first-child{border-radius:200px 200px var(--r) var(--r)}
+.cats-duo figure:last-child{aspect-ratio:3/3.6}
+.cats-duo figcaption{position:absolute;left:10px;right:10px;bottom:10px;background:var(--cream);color:var(--wine);border-radius:14px;padding:10px 14px;display:grid;gap:2px;box-shadow:0 12px 24px -12px rgba(0,0,0,.6)}
+.cats-duo figcaption strong{font:700 20px/1.1 var(--disp)}
+.cats-duo figcaption span{font:600 14px/1.2 var(--cond);letter-spacing:.03em;color:var(--red)}
+.pet-cards{list-style:none;padding:0;margin:48px 0 0;display:grid;gap:12px}
+.pet-cards li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px 22px;display:grid;gap:6px}
 .pet-cards strong{font:700 21px/1.2 var(--disp);color:#fff}
 .pet-cards span{color:#e6cdd2}
+.guests-title{margin:56px 0 16px;font-size:clamp(24px,2.6vw,30px);color:var(--cream)}
+.guests{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.guests figure{scroll-snap-align:start;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+.guests img{height:100%;object-fit:cover;transition:transform .6s}.guests figure:hover img{transform:scale(1.05)}
+@media(min-width:720px){.pet-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.guests{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}}
+.cats-duo figure:first-child{aspect-ratio:3/3.3}.cats-duo figure:first-child img{object-position:center top}
