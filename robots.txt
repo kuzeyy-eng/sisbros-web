@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sisandbros-cihangir.shadyowlet17.chatgpt.site/sitemap.xml
