@@ -17,7 +17,7 @@ if('IntersectionObserver' in window){
  const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
  $$('main>section[id]').forEach(s=>navObs.observe(s));
  const rev=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rev.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
- $$('.head,.quotes figure,.card,.feature,.drinks li,.facts li,.gallery figure,.visit dl,.map').forEach(el=>{el.classList.add('reveal');rev.observe(el)});
+ $$('.head,.pet-cards li,.quotes figure,.card,.feature,.drinks li,.facts li,.gallery figure,.visit dl,.map').forEach(el=>{el.classList.add('reveal');rev.observe(el)});
 }
 // language
 const btn=$('#language');

@@ -185,3 +185,12 @@ section.faq{padding:clamp(64px,9vw,110px) 0;background:var(--paper)}
 .qa summary::after{content:'+';flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--wine);color:var(--cream);font:500 22px/1 Barlow,sans-serif;transition:transform .25s}
 .qa details[open] summary::after{transform:rotate(45deg);background:var(--red)}
 .qa details p{padding:0 0 20px;color:var(--muted)}
+/* pets */
+section.pets{padding:clamp(64px,9vw,110px) 0;background:var(--wine);color:var(--cream)}
+.pets h2{color:var(--cream)}.pets .script{color:#ff6b77}
+.pet-ph{aspect-ratio:4/5;max-height:620px;border-radius:220px 220px var(--r) var(--r)}
+.pets-lead{margin-top:16px;font-size:18px;color:#f1dfd8;max-width:540px}
+.pet-cards{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.pet-cards li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 20px;display:grid;gap:4px}
+.pet-cards strong{font:700 21px/1.2 var(--disp);color:#fff}
+.pet-cards span{color:#e6cdd2}
