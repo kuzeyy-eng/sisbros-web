@@ -7,8 +7,8 @@ function show(v){chips.forEach(c=>{const on=c.dataset.cat===v;c.classList.toggle
 chips.forEach(c=>c.addEventListener('click',()=>{show(c.dataset.cat);const m=$('#menu .chips');if(m.getBoundingClientRect().top<70)$('#menu .cats').scrollIntoView({block:'start'});c.scrollIntoView({inline:'nearest',block:'nearest'})}));
 // open status (Istanbul time)
 function status(){const el=$('#open-status');if(!el)return;let h,m;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());h=+p.find(x=>x.type==='hour').value;m=+p.find(x=>x.type==='minute').value}catch(e){return}
-const t=h*60+m,open=t>=510&&t<1260;el.parentElement.classList.toggle('open',open);
-el.textContent=open?(lang==='tr'?'Şu an açık · 21.00’e kadar':'Open now · until 21:00'):(lang==='tr'?'Şu an kapalı · 08.30’da açılıyor':'Closed now · opens 08:30')}
+const t=h*60+m,open=t>=480&&t<1230;el.parentElement.classList.toggle('open',open);
+el.textContent=open?(lang==='tr'?'Şu an açık · 20.30’a kadar':'Open now · until 20:30'):(lang==='tr'?'Şu an kapalı · 08.00’de açılıyor':'Closed now · opens 08:00')}
 status();setInterval(status,60000);
 // header shadow + active nav
 const hd=$('header');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>10),{passive:true});
