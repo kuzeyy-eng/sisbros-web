@@ -8,3 +8,7 @@ sisbroscihangir.com sitesinin kaynak dosyaları. Site düz HTML/CSS/JS'dir, derl
 - `menus/`: menü PDF'leri ve görselleri
 
 İlk sürüm 20.12.2026'da ChatGPT Sites'tan dışa aktarıldı.
+
+## İngilizce sayfa
+`en/index.html` elle düzenlenmez. `index.html`'de bir metni (ve `data-en` karşılığını) değiştirdikten sonra
+`python3 tools/build_en.py` çalıştır, iki dosyayı birlikte yayınla.

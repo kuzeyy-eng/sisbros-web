@@ -27,7 +27,7 @@ nav{display:none;gap:4px;margin-left:auto}
 nav a{text-decoration:none;font:600 16px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase;color:var(--wine);padding:12px 14px;border-radius:999px;transition:background .2s}
 nav a:hover,nav a.on{background:#f0e1d3}
 nav a[href="#yeni"]{color:var(--red)}
-#language{margin-left:auto;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--wine);background:transparent;color:var(--wine);font:700 15px/1 var(--cond)}
+#language{margin-left:auto;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--wine);background:transparent;color:var(--wine);font:700 15px/1 var(--cond);display:grid;place-items:center;text-decoration:none;flex:none}
 #language:hover{background:var(--wine);color:var(--cream)}
 /* hero */
 .hero{background:var(--wine);color:var(--cream);display:grid;gap:36px;padding:44px clamp(16px,4vw,40px) 56px;position:relative;overflow:hidden}

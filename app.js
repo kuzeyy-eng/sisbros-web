@@ -19,15 +19,8 @@ if('IntersectionObserver' in window){
  const rev=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rev.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  $$('.head,.ev,.pet-cards li,.guests figure,.cats-duo figure,.quotes figure,.card,.feature,.drinks li,.facts li,.gallery figure,.visit dl,.map').forEach(el=>{el.classList.add('reveal');rev.observe(el)});
 }
-// language
-const btn=$('#language');
-btn.addEventListener('click',()=>{lang=lang==='tr'?'en':'tr';document.documentElement.lang=lang;
-$$('[data-tr]').forEach(el=>{el.textContent=el.dataset[lang]});
-$$('[data-alt-tr]').forEach(el=>el.alt=el.getAttribute('data-alt-'+lang));
-$$('[data-label-tr]').forEach(el=>el.setAttribute('aria-label',el.getAttribute('data-label-'+lang)));
-$$('[data-title-tr]').forEach(el=>el.title=el.getAttribute('data-title-'+lang));
-btn.textContent=lang==='tr'?'EN':'TR';btn.lang=lang==='tr'?'en':'tr';btn.setAttribute('aria-label',lang==='tr'?'Switch to English':'Türkçeye geç');
-document.title=lang==='tr'?'Sis&Bros Cihangir | Cihangir Kafe, Kahve ve Kahvaltı':'Sis&Bros Cihangir | Coffee & Breakfast in Istanbul';status()});
+// language: TR ve EN ayrı sayfalar (/ ve /en/)
+lang=document.documentElement.lang==='en'?'en':'tr';status();
 const hv=$('#hero-video');if(hv&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
 const y=$('#year');if(y)y.textContent=new Date().getFullYear();
 })();
